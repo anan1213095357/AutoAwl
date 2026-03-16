@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoAwl - PLC AWL 自动生成器</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <h1>🤖 AutoAwl</h1>
+                <p>PLC AWL 自动生成器</p>
+            </div>
+            <div class="github-link">
+                <a href="https://github.com/anan1213095357/AutoAwl" target="_blank">
+                    <svg height="24" viewBox="0 0 16 16" version="1.1" width="24" aria-hidden="true">
+                        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-4.22 0-.93.33-1.59.87-2.14-.09-.24-.4-1.21.08-2.52 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.48 1.31.17 2.28.08 2.52.54.55.87 1.21.87 2.14 0 3.34-1.87 4.02-3.65 4.22.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </header>
+
+        <!-- 主要内容 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <section class="input-section">
+                <h2>📝 输入控制逻辑</h2>
+                <p class="hint">用自然语言描述您的 PLC 控制逻辑，例如："当按钮按下时，启动电机"</p>
+                
+                <textarea id="userInput" placeholder="请输入控制逻辑描述...
+示例：
+- 当启动按钮按下时，启动电机 1
+- 当温度超过 50 度时，关闭电机 1
+- 当急停按钮按下时，立即停止所有电机"></textarea>
+                
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-primary">
+                        <span>⚡ 生成 AWL</span>
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <span>🗑️ 清空</span>
+                    </button>
+                </div>
+
+                <!-- 示例按钮 -->
+                <div class="examples">
+                    <h3>💡 快速示例</h3>
+                    <div id="exampleButtons" class="example-buttons"></div>
+                </div>
+            </section>
+
+            <!-- 输出区域 -->
+            <section class="output-section">
+                <h2>📄 生成的 AWL 代码</h2>
+                
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>正在生成 AWL 代码...</p>
+                </div>
+                
+                <div id="result" class="result hidden">
+                    <div class="result-header">
+                        <span class="status success">✓ 生成成功</span>
+                        <button id="downloadBtn" class="btn btn-download">
+                            📥 下载 .awl 文件
+                        </button>
+                    </div>
+                    <pre><code id="awlCode"></code></pre>
+                    <button id="copyBtn" class="btn btn-copy">
+                        📋 复制代码
+                    </button>
+                </div>
+                
+                <div id="error" class="error hidden">
+                    <span class="status error">✗ 错误</span>
+                    <p id="errorMessage"></p>
+                </div>
+                
+                <div id="empty" class="empty">
+                    <p>👆 在左侧输入控制逻辑，点击生成按钮</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>AutoAwl v1.0 | 
+               <a href="https://github.com/anan1213095357/AutoAwl" target="_blank">GitHub</a> | 
+               MIT License
+            </p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
